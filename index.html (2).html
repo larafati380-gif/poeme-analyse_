@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>من مطلع القصيدة إلى نهايتها | تحليل قصيدة طائر البوح</title>
+  <!-- استدعاء خط Tajawal و Amiri من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- استدعاء Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'sans-serif'],
+            poetry: ['Amiri', 'serif'],
+          },
+          colors: {
+            emeraldDeep: '#134e4a',
+            emeraldMid: '#0f766e',
+            emeraldLight: '#f0fdfa',
+            goldSoft: '#c59b27',
+            goldBg: '#fdfaf0',
+            cream: '#faf9f5',
+            ink: '#1f2937',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #faf9f5;
+      color: #1f2937;
+      scroll-behavior: smooth;
+    }
+
+    /* تنسيق الكلمات المفتاحية القابلة للنقر */
+    .keyword {
+      display: inline-block;
+      cursor: pointer;
+      color: #0f766e;
+      font-weight: 700;
+      border-bottom: 2px dashed #c59b27;
+      background-color: rgba(197, 155, 39, 0.1);
+      padding: 0 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    .keyword:hover, .keyword:focus {
+      background-color: rgba(197, 155, 39, 0.26);
+      color: #134e4a;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* تحسين عرض التشكيل في الأبيات الشعرية */
+    .poem-text {
+      font-family: 'Amiri', serif;
+      font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* حركات فتح وإغلاق القوائم والبطاقات */
+    .collapsible-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.35s ease, margin-top 0.35s ease;
+    }
+    .collapsible-content.open {
+      max-height: 1200px;
+      opacity: 1;
+    }
+
+    /* حركة نافذة الشرح (Modal) */
+    #keywordModal {
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #keywordModal.hidden-modal {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #keywordModal.visible-modal {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #keywordModal .modal-card {
+      transform: scale(0.95) translateY(8px);
+      transition: transform 0.25s ease;
+    }
+    #keywordModal.visible-modal .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    /* شريط الإشعارات */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الترويسة (Header) -->
+  <header class="bg-gradient-to-l from-emeraldDeep via-[#115e59] to-emeraldDeep text-white shadow-lg border-b-4 border-goldSoft">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">
+            من مطلع القصيدة إلى نهايتها
+          </h1>
+          <p class="text-emerald-100 mt-2 text-base sm:text-lg">
+            تحليل مطلع قصيدة «طائر البوح» ونهايتها — دراسة دلالية ونقدية تفاعلية
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="toggleObjectives()"
+            id="objectivesBtn"
+            class="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-4 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>الأهداف التعليمية</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="resetAll()"
+            class="flex items-center gap-2 bg-goldSoft hover:bg-[#b0891e] text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-md transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>إعادة العرض</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط الأهداف التعليمية القابل للطي -->
+      <div id="objectivesPanel" class="collapsible-content">
+        <div class="mt-6 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5">
+          <h2 class="text-amber-200 font-bold text-base mb-3">الأهداف التعليمية للدرس:</h2>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-emerald-50 list-decimal list-inside leading-relaxed">
+            <li>تحديد الخصائص الدلالية لمطلع القصيدة ونهايتها.</li>
+            <li>تحليل الصور الشعرية والرموز الواردة في النص.</li>
+            <li>استنتاج الحالة النفسية والشعورية التي يعبر عنها الشاعر.</li>
+            <li>الربط بين بداية القصيدة ونهايتها.</li>
+            <li>تنمية مهارات الملاحظة والتحليل والتأويل والاستدلال.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+
+    <!-- توجيه موجز للمتعلم -->
+    <div class="bg-goldBg border border-goldSoft/40 rounded-2xl p-4 sm:p-5 flex items-start gap-3 shadow-sm">
+      <div class="w-9 h-9 rounded-full bg-goldSoft/20 text-goldSoft flex items-center justify-center shrink-0 mt-0.5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div class="text-sm sm:text-base text-slate-700 leading-relaxed">
+        <strong class="text-emeraldDeep">إرشادات التفاعل:</strong> اقرأ المقطعين الشعريين بتأنٍ، وانقر على <span class="font-bold text-emeraldMid border-b border-dashed border-goldSoft">الكلمات المميزة</span> لاستكشاف دلالاتها السياقية، ثم اضغط على زر <strong>«اكتشف التحليل»</strong> أسفل كل مقطع.
+      </div>
+    </div>
+
+    <!-- القسم الأول والثاني: البطاقتان الكبيرتان -->
+    <section aria-label="تحليل مطلع القصيدة ونهايتها" class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+
+      <!-- البطاقة الأولى: مطلع القصيدة -->
+      <article class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden flex flex-col">
+        <div class="bg-emeraldLight border-b border-emerald-200/70 px-6 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-emeraldDeep text-white font-bold flex items-center justify-center text-sm shadow-sm">1</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-emeraldDeep">مطلع القصيدة</h2>
+              <p class="text-xs text-emeraldMid font-medium">السطر الأول والثاني</p>
+            </div>
+          </div>
+          <span class="text-xs bg-white text-emeraldDeep border border-emerald-200 px-2.5 py-1 rounded-full font-medium">الاستهلال</span>
+        </div>
+
+        <div class="p-6 flex-1 flex flex-col">
+          <!-- المقطع الشعري الأول (مضبوط بالشكل التام) -->
+          <div class="bg-cream border border-goldSoft/30 rounded-2xl p-6 text-center shadow-inner relative">
+            <span class="text-goldSoft/40 font-poetry text-5xl absolute top-2 right-4 select-none">«</span>
+            <p class="poem-text text-2xl sm:text-[1.75rem] leading-[2.55] text-slate-800 px-4">
+              فِي خَفْقَةِ
+              <span class="keyword" role="button" tabindex="0" data-key="alfajr" onclick="openKeywordModal('alfajr')">الْفَجْرِ</span>،
+              <span class="keyword" role="button" tabindex="0" data-key="darabani" onclick="openKeywordModal('darabani')">ضَرَبَنِي</span>
+              <span class="keyword" role="button" tabindex="0" data-key="tair" onclick="openKeywordModal('tair')">طَائِرُ الْبَوْحِ</span>
+              <br />
+              بِجَنَاحَيْهِ، فَرَكْتُ عَيْنَيَّ عَلَى
+              <span class="keyword" role="button" tabindex="0" data-key="athan" onclick="openKeywordModal('athan')">الْآذَانِ</span>
+            </p>
+            <span class="text-goldSoft/40 font-poetry text-5xl absolute bottom-0 left-4 select-none">»</span>
+          </div>
+
+          <p class="text-xs text-slate-500 mt-3 text-center">اضغط على الكلمات المظللة بالخط المتقطع لعرض دلالتها في السياق الشعري</p>
+
+          <!-- زر إظهار/إخفاء التحليل الأول -->
+          <div class="mt-5 flex justify-center">
+            <button
+              type="button"
+              id="btnAnalysis1"
+              onclick="toggleAnalysis(1)"
+              class="inline-flex items-center gap-2 bg-emeraldDeep hover:bg-emeraldMid text-white font-bold px-6 py-3 rounded-xl shadow-sm transition cursor-pointer"
+            >
+              <span id="btnAnalysis1Text">اكتشف التحليل</span>
+              <svg id="btnAnalysis1Icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- بطاقة التحليل الدلالي والنقدي - المطلع -->
+          <div id="analysis1" class="collapsible-content">
+            <div class="mt-5 bg-emeraldLight/70 border-r-4 border-emeraldDeep rounded-2xl p-5 space-y-3 text-slate-700 leading-8 text-sm sm:text-base">
+              <h3 class="font-bold text-emeraldDeep text-base sm:text-lg">التحليل الدلالي والنقدي:</h3>
+              <p>
+                يفتتح الشاعر نصه بمرجعية زمنية محملة بدلالات البدايات والانبعاث، وهي «الفجر»، غير أن هذه اللحظة لا تقتصر على الهدوء الطبيعي، بل تقترن بحركة عنيفة يعبر عنها الفعل «ضربني»؛ مما يعكس حالة الصدمة والاستيقاظ القسري من غفلة ما على يد «طائر البوح».
+              </p>
+              <p>
+                ويتجسد الأثر المباشر لهذا الفعل من خلال رد فعل جسدي ونفسي متمثل في فرك العينين والتنبه على وقع «الآذان» الذي يحيل على النداء الروحي والصحوة.
+              </p>
+              <p>
+                ليدخلنا المطلع مباشرة في جو نفسي متوتر يتأرجح بين الرغبة في التجدد واليقظة القاسية التي تفرضها التجربة الشعرية.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- البطاقة الثانية: نهاية القصيدة -->
+      <article class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden flex flex-col">
+        <div class="bg-goldBg border-b border-amber-200/80 px-6 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-goldSoft text-white font-bold flex items-center justify-center text-sm shadow-sm">2</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-emeraldDeep">نهاية القصيدة</h2>
+              <p class="text-xs text-[#9c791b] font-medium">الأسطر الختامية</p>
+            </div>
+          </div>
+          <span class="text-xs bg-white text-[#9c791b] border border-amber-200 px-2.5 py-1 rounded-full font-medium">الخاتمة</span>
+        </div>
+
+        <div class="p-6 flex-1 flex flex-col">
+          <!-- المقطع الشعري الثاني (مضبوط بالشكل التام) -->
+          <div class="bg-cream border border-goldSoft/30 rounded-2xl p-6 text-center shadow-inner relative">
+            <span class="text-goldSoft/40 font-poetry text-5xl absolute top-2 right-4 select-none">«</span>
+            <p class="poem-text text-2xl sm:text-[1.75rem] leading-[2.55] text-slate-800 px-4">
+              اسْمَعْ يَا رَاكِبَ
+              <span class="keyword" role="button" tabindex="0" data-key="wahm" onclick="openKeywordModal('wahm')">الْوَهْمِ</span>،
+              <span class="keyword" role="button" tabindex="0" data-key="talfiz" onclick="openKeywordModal('talfiz')">تَلْفِظُكَ الْحَيَاةُ</span>.
+              <br />
+              كَجَوْرَبٍ قَدِيمٍ وَتُسَمِّي الْحِذَاءَ وِقَايَةً.
+              <br />
+              الرِّجْلُ، كُنْ مَشَّاءً كَـ<span class="keyword" role="button" tabindex="0" data-key="halazon" onclick="openKeywordModal('halazon')">الْحَلَزُونِ</span>
+              الَّذِي فَقِهَ.
+              <br />
+              لُعْبَةَ الْحَصِيرِ وَانْتَظِرْ دَوْرَكَ كَـ<span class="keyword" role="button" tabindex="0" data-key="hinta" onclick="openKeywordModal('hinta')">حِنْطَةِ الرَّحَى</span>.
+            </p>
+            <span class="text-goldSoft/40 font-poetry text-5xl absolute bottom-0 left-4 select-none">»</span>
+          </div>
+
+          <p class="text-xs text-slate-500 mt-3 text-center">اضغط على الكلمات المظللة بالخط المتقطع لعرض دلالتها في السياق الشعري</p>
+
+          <!-- زر إظهار/إخفاء التحليل الثاني -->
+          <div class="mt-5 flex justify-center">
+            <button
+              type="button"
+              id="btnAnalysis2"
+              onclick="toggleAnalysis(2)"
+              class="inline-flex items-center gap-2 bg-emeraldDeep hover:bg-emeraldMid text-white font-bold px-6 py-3 rounded-xl shadow-sm transition cursor-pointer"
+            >
+              <span id="btnAnalysis2Text">اكتشف التحليل</span>
+              <svg id="btnAnalysis2Icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- بطاقة التحليل الدلالي والنقدي - النهاية -->
+          <div id="analysis2" class="collapsible-content">
+            <div class="mt-5 bg-goldBg border-r-4 border-goldSoft rounded-2xl p-5 space-y-3 text-slate-700 leading-8 text-sm sm:text-base">
+              <h3 class="font-bold text-emeraldDeep text-base sm:text-lg">التحليل الدلالي والنقدي:</h3>
+              <p>
+                تأتي نهاية القصيدة لتشكل صدمة إيقاظ أخرى، ولكن هذه المرة في شكل مواجهة صارمة؛ حيث يوجه الشاعر نقداً مباشراً ولاذعاً لمن يعيشون في الأوهام والخداع عبر قوله: «اسمع يا راكب الوهم».
+              </p>
+              <p>
+                ويصوغ الشاعر صورة قاسية تعبر عن نبذ الحياة لكل زيف وهشاشة بقوله: «تلفظك الحياة كجورب قديم»، لتختتم القصيدة بدعوة للتأمل في عبثية الانتظار والركود والجمود من خلال رموز عميقة مثل الحلزون وحنطة الرحى، تاركة القارئ أمام تساؤلات حارقة حول حقيقة المسير بدل الاستسلام للأوهام.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- زر إعادة العرض أسفل الصفحة -->
+    <div class="flex justify-center pt-2 pb-6">
+      <button
+        type="button"
+        onclick="resetAll()"
+        class="inline-flex items-center gap-2 bg-white hover:bg-emeraldLight text-emeraldDeep border-2 border-emeraldDeep/30 hover:border-emeraldDeep font-bold px-7 py-3 rounded-2xl shadow-sm transition cursor-pointer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-goldSoft" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>إعادة العرض</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- التذييل -->
+  <footer class="bg-slate-900 text-slate-400 text-center text-xs sm:text-sm py-5 px-4">
+    مورد رقمي تفاعلي لمادة اللغة العربية • المرحلة الثانوية • مكون النصوص (القراءة والتحليل الأدبي)
+  </footer>
+
+  <!-- نافذة شرح الكلمات المفتاحية (Modal) -->
+  <div
+    id="keywordModal"
+    class="hidden-modal fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4"
+    onclick="handleModalBackdropClick(event)"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-card bg-white rounded-3xl shadow-2xl max-w-md w-full border border-goldSoft/40 overflow-hidden">
+      <div class="bg-emeraldDeep text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-goldSoft"></span>
+          <h3 id="modalTitle" class="text-lg font-bold">دلالة المفردة</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeKeywordModal()"
+          aria-label="إغلاق النافذة"
+          class="text-emerald-100 hover:text-white p-1 rounded-lg hover:bg-white/10 transition cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-3">
+        <span id="modalContext" class="inline-block text-xs font-bold bg-goldBg text-[#9c791b] border border-goldSoft/30 px-3 py-1 rounded-full"></span>
+        <p id="modalDesc" class="text-slate-700 leading-8 text-base"></p>
+      </div>
+      <div class="px-6 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button
+          type="button"
+          onclick="closeKeywordModal()"
+          class="bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-bold px-5 py-2 rounded-xl transition cursor-pointer"
+        >
+          فهمت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار مؤقت (Toast) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-emeraldDeep text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none translate-y-4 z-50">
+    تمت إعادة العرض إلى حالته الأولى
+  </div>
+
+  <script>
+    // قاموس دلالات الكلمات المفتاحية
+    const keywordData = {
+      alfajr: {
+        title: '«الْفَجْرُ»',
+        context: 'مطلع القصيدة — مرجعية زمنية',
+        desc: 'يحيل على لحظة البدايات والانبعاث والانتقال من عتمة الليل إلى نور النهار؛ غير أنه في المطلع لا يقتصر على الهدوء الطبيعي بل يمتزج بصدمة الاستيقاظ والتنبه.'
+      },
+      darabani: {
+        title: '«ضَرَبَنِي»',
+        context: 'مطلع القصيدة — فعل حركي',
+        desc: 'فعل ماضٍ يعبر عن حركة عنيفة ومفاجئة، ويعكس حالة الصدمة والاستيقاظ القسري من غفلة ما؛ مما يمنح المطلع طابع التوتر واليقظة القاسية.'
+      },
+      tair: {
+        title: '«طَائِرُ الْبَوْحِ»',
+        context: 'مطلع القصيدة — صورة شعرية / رمز',
+        desc: 'صورة شعرية استعارية ترمز إلى دافع الشعر والحقيقة الكاشفة الذي يوقظ الذات من سكونها وغفلتها، ويفرض عليها مواجهة التجربة الشعرية.'
+      },
+      athan: {
+        title: '«الْآذَانُ»',
+        context: 'مطلع القصيدة — دلالة روحية',
+        desc: 'يحيل على النداء الروحي والصحوة الداخلية؛ ليكمل أثر الصدمة الجسدية (فرك العينين) بانتباه روحي ونفسي عميق.'
+      },
+      wahm: {
+        title: '«الْوَهْمُ» (يَا رَاكِبَ الْوَهْمِ)',
+        context: 'نهاية القصيدة — نقد مباشر',
+        desc: 'نداء لاذع ومواجهة صارمة لمن يعيشون في الأوهام والخداع، ويرضون بالزيف بدلاً من مواجهة حقيقة الوجود والمسير.'
+      },
+      talfiz: {
+        title: '«تَلْفِظُكَ الْحَيَاةُ»',
+        context: 'نهاية القصيدة — صورة قاسية',
+        desc: 'تعبير قاسٍ عن نبذ الحياة وإقصائها لكل زيف وهشاشة، حيث يشبه الشاعر هذا اللفظ بالتخلص من «جورب قديم» لا فائدة منه.'
+      },
+      halazon: {
+        title: '«الْحَلَزُونُ»',
+        context: 'نهاية القصيدة — رمز البطء والركود',
+        desc: 'رمز عميق يرتبط ببطء المسير والتأمل في عبثية الانتظار والركود، ودعوة لمراجعة معنى الحركة والوعي داخل الحياة.'
+      },
+      hinta: {
+        title: '«حِنْطَةُ الرَّحَى»',
+        context: 'نهاية القصيدة — رمز الانتظار والجمود',
+        desc: 'صورة رمزية تجسد الاستسلام لانتظار المصير والدوران العبثي والجمود، مما يترك القارئ أمام تساؤلات حارقة حول حقيقة المسير.'
+      }
+    };
+
+    // إظهار / إخفاء الأهداف التعليمية
+    function toggleObjectives() {
+      const panel = document.getElementById('objectivesPanel');
+      panel.classList.toggle('open');
+    }
+
+    // إظهار / إخفاء بطاقات التحليل
+    function toggleAnalysis(num) {
+      const panel = document.getElementById(`analysis${num}`);
+      const btnText = document.getElementById(`btnAnalysis${num}Text`);
+      const btnIcon = document.getElementById(`btnAnalysis${num}Icon`);
+
+      const isOpen = panel.classList.toggle('open');
+      btnText.textContent = isOpen ? 'إخفاء التحليل' : 'اكتشف التحليل';
+      btnIcon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // فتح نافذة شرح الكلمة المفتاحية
+    function openKeywordModal(key) {
+      const item = keywordData[key];
+      if (!item) return;
+
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalContext').textContent = item.context;
+      document.getElementById('modalDesc').textContent = item.desc;
+
+      const modal = document.getElementById('keywordModal');
+      modal.classList.remove('hidden-modal');
+      modal.classList.add('visible-modal');
+    }
+
+    // إغلاق نافذة شرح الكلمة
+    function closeKeywordModal() {
+      const modal = document.getElementById('keywordModal');
+      modal.classList.remove('visible-modal');
+      modal.classList.add('hidden-modal');
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target.id === 'keywordModal') {
+        closeKeywordModal();
+      }
+    }
+
+    // إغلاق النافذة بزر Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeKeywordModal();
+      }
+    });
+
+    // إعادة النشاط بالكامل من البداية
+    function resetAll() {
+      [1, 2].forEach((num) => {
+        const panel = document.getElementById(`analysis${num}`);
+        panel.classList.remove('open');
+        document.getElementById(`btnAnalysis${num}Text`).textContent = 'اكتشف التحليل';
+        document.getElementById(`btnAnalysis${num}Icon`).style.transform = 'rotate(0deg)';
+      });
+
+      document.getElementById('objectivesPanel').classList.remove('open');
+      closeKeywordModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
